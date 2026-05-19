@@ -3,7 +3,7 @@ import { PrivyProvider } from "@privy-io/react-auth";
 import { WagmiProvider } from "wagmi";
 import App from "./App.tsx";
 import "./index.css";
-import { PRIVY_APP_ID, privyConfigured } from "./lib/privy";
+import { PRIVY_APP_ID } from "./lib/privy";
 import { wagmiConfig } from "./lib/wagmi";
 
 if ('serviceWorker' in navigator) {
@@ -24,25 +24,25 @@ const appContent = (
   </WagmiProvider>
 );
 
-createRoot(document.getElementById("root")!).render(
-  privyConfigured && PRIVY_APP_ID ? (
-    <PrivyProvider
-      appId={PRIVY_APP_ID}
-      config={{
-        loginMethods: ["email"],
-        appearance: {
-          theme: "light",
-          accentColor: "#2B5BFF",
-          logo: "/logo.png",
-        },
-        embeddedWallets: {
-          ethereum: { createOnLogin: "users-without-wallets" },
-        },
-      }}
-    >
-      {appContent}
-    </PrivyProvider>
-  ) : (
-    appContent
-  ),
+const rootContent = PRIVY_APP_ID ? (
+  <PrivyProvider
+    appId={PRIVY_APP_ID}
+    config={{
+      loginMethods: ["email"],
+      appearance: {
+        theme: "light",
+        accentColor: "#2B5BFF",
+        logo: "/logo.png",
+      },
+      embeddedWallets: {
+        ethereum: { createOnLogin: "users-without-wallets" },
+      },
+    }}
+  >
+    {appContent}
+  </PrivyProvider>
+) : (
+  appContent
 );
+
+createRoot(document.getElementById("root")!).render(rootContent);

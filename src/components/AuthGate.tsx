@@ -2,12 +2,9 @@ import { usePrivy } from "@privy-io/react-auth";
 import { Navigate, useLocation } from "react-router-dom";
 import { privyConfigured } from "@/lib/privy";
 
-export function AuthGate({ children }: { children: React.ReactNode }) {
+function AuthGateInner({ children }: { children: React.ReactNode }) {
   const { ready, authenticated } = usePrivy();
   const location = useLocation();
-
-  // If Privy isn't configured yet (dev), don't block the app.
-  if (!privyConfigured) return <>{children}</>;
 
   if (!ready) {
     return (
@@ -22,4 +19,15 @@ export function AuthGate({ children }: { children: React.ReactNode }) {
   }
 
   return <>{children}</>;
+}
+
+function AuthGateFallback({ children }: { children: React.ReactNode }) {
+  return <>{children}</>;
+}
+
+export function AuthGate({ children }: { children: React.ReactNode }) {
+  if (!privyConfigured) {
+    return <AuthGateFallback>{children}</AuthGateFallback>;
+  }
+  return <AuthGateInner>{children}</AuthGateInner>;
 }
