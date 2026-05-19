@@ -18,7 +18,7 @@ const map = {
 } as const;
 
 export function RecordIcon({ type, size = "md" }: { type: RecordType; size?: "sm" | "md" | "lg" }) {
-  const { Icon, bg, fg } = map[type];
+  const { Icon, bg, fg } = map[type] ?? map.consultation;
   const dims = size === "sm" ? "h-9 w-9" : size === "lg" ? "h-14 w-14" : "h-11 w-11";
   const iDims = size === "sm" ? "h-4 w-4" : size === "lg" ? "h-7 w-7" : "h-5 w-5";
   return (

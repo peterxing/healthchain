@@ -54,9 +54,7 @@ export default function AddAppointment() {
       const appointmentData = {
         patient_wallet: user?.wallet?.address || '',
         provider_wallet: '', // Would need to be fetched from providers table
-        title,
-        provider_name: providerName,
-        provider_specialty: providerSpecialty,
+        title: providerName ? `${title} with ${providerName}` : title,
         scheduled_at: new Date(`${date}T${time}`).toISOString(),
         status: 'scheduled' as const,
         meeting_link: isVirtual ? meetingLink : "",

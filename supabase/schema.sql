@@ -198,6 +198,33 @@ create index if not exists idx_vitals_patient on public.vitals(patient_wallet);
 create index if not exists idx_notifications_user on public.notifications(user_wallet);
 create index if not exists idx_notifications_unread on public.notifications(read) where read = false;
 
+-- 8. Audit Log table (HIPAA compliance)
+create table if not exists public.audit_log (
+  id uuid default gen_random_uuid() primary key,
+  actor_wallet text not null,
+  action text not null,
+  record_id text,
+  target_wallet text,
+  metadata jsonb default '{}'::jsonb,
+  ip_address text,
+  created_at timestamp with time zone default timezone('utc'::text, now())
+);
+
+-- Enable RLS
+alter table public.audit_log enable row level security;
+
+-- Policies for audit_log
+create policy "Users can view own audit logs" on public.audit_log
+  for select using (actor_wallet = auth.jwt() ->> 'wallet_address'::text);
+
+create policy "Service role can insert audit logs" on public.audit_log
+  for insert with check (true);
+
+-- Index for audit_log
+create index if not exists idx_audit_log_actor on public.audit_log(actor_wallet);
+create index if not exists idx_audit_log_action on public.audit_log(action);
+create index if not exists idx_audit_log_created on public.audit_log(created_at);
+
 -- Functions to update updated_at automatically
 create or replace function public.handle_updated_at()
 returns trigger as $$

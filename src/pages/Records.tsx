@@ -117,7 +117,7 @@ export default function Records() {
                   <div className="flex-1 min-w-0">
                     <p className="font-semibold text-sm md:text-base truncate">{record.title}</p>
                     <p className="text-xs text-muted-foreground mt-0.5">
-                      {record.provider} · {record.institution}
+                      {record.provider_wallet ? record.provider_wallet.slice(0, 6) + '...' : 'Unknown provider'}
                     </p>
                     <p className="text-xs text-muted-foreground mt-0.5">
                       {record.date_of_record}

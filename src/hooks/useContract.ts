@@ -1,88 +1,59 @@
+import { useState } from 'react';
 import { useWriteContract, useReadContract, useWaitForTransactionReceipt } from 'wagmi';
 import { HEALTHCHAIN_CONTRACT } from '@/lib/contracts';
 
-export function useCreateRecord() {
-  const { writeContractAsync, isPending, error } = useWriteContract();
-  const { data: txHash, isSuccess } = useWaitForTransactionReceipt();
+function useContractWrite() {
+  const { writeContractAsync, isPending, error: writeError } = useWriteContract();
+  const [hash, setHash] = useState<`0x${string}` | undefined>(undefined);
+  const { data: txHash, isSuccess } = useWaitForTransactionReceipt({ hash });
 
-  const createRecord = async (ipfsHash: string, recordType: string) => {
+  const execute = async (functionName: string, args: unknown[]) => {
     try {
       const tx = await writeContractAsync({
         address: HEALTHCHAIN_CONTRACT.address,
         abi: HEALTHCHAIN_CONTRACT.abi,
-        functionName: 'createRecord',
-        args: [ipfsHash, recordType, BigInt(Date.now())],
+        functionName,
+        args,
       });
+      setHash(tx);
       return tx;
     } catch (err) {
-      console.error('Create record failed:', err);
+      console.error(`${functionName} failed:`, err);
       throw err;
     }
   };
 
-  return {
-    createRecord,
-    isPending,
-    txHash,
-    isSuccess,
-    error,
+  return { execute, isPending, txHash, isSuccess, error: writeError };
+}
+
+export function useCreateRecord() {
+  const { execute, isPending, txHash, isSuccess, error } = useContractWrite();
+
+  const createRecord = async (ipfsHash: string, recordType: string) => {
+    return execute('createRecord', [ipfsHash, recordType, BigInt(Date.now())]);
   };
+
+  return { createRecord, isPending, txHash, isSuccess, error };
 }
 
 export function useGrantAccess() {
-  const { writeContractAsync, isPending, error } = useWriteContract();
-  const { data: txHash, isSuccess } = useWaitForTransactionReceipt();
+  const { execute, isPending, txHash, isSuccess, error } = useContractWrite();
 
   const grantAccess = async (recordId: bigint, grantee: `0x${string}`, expiresAt: bigint) => {
-    try {
-      const tx = await writeContractAsync({
-        address: HEALTHCHAIN_CONTRACT.address,
-        abi: HEALTHCHAIN_CONTRACT.abi,
-        functionName: 'grantAccess',
-        args: [recordId, grantee, expiresAt],
-      });
-      return tx;
-    } catch (err) {
-      console.error('Grant access failed:', err);
-      throw err;
-    }
+    return execute('grantAccess', [recordId, grantee, expiresAt]);
   };
 
-  return {
-    grantAccess,
-    isPending,
-    txHash,
-    isSuccess,
-    error,
-  };
+  return { grantAccess, isPending, txHash, isSuccess, error };
 }
 
 export function useRevokeAccess() {
-  const { writeContractAsync, isPending, error } = useWriteContract();
-  const { data: txHash, isSuccess } = useWaitForTransactionReceipt();
+  const { execute, isPending, txHash, isSuccess, error } = useContractWrite();
 
   const revokeAccess = async (recordId: bigint, grantee: `0x${string}`) => {
-    try {
-      const tx = await writeContractAsync({
-        address: HEALTHCHAIN_CONTRACT.address,
-        abi: HEALTHCHAIN_CONTRACT.abi,
-        functionName: 'revokeAccess',
-        args: [recordId, grantee],
-      });
-      return tx;
-    } catch (err) {
-      console.error('Revoke access failed:', err);
-      throw err;
-    }
+    return execute('revokeAccess', [recordId, grantee]);
   };
 
-  return {
-    revokeAccess,
-    isPending,
-    txHash,
-    isSuccess,
-    error,
-  };
+  return { revokeAccess, isPending, txHash, isSuccess, error };
 }
 
 export function useHasAccess() {

@@ -1,8 +1,8 @@
 // Privy App ID is a public client identifier — safe to expose in the browser.
 const raw = (import.meta.env.VITE_PRIVY_APP_ID || '').trim();
 
-// Privy app IDs are lowercase alphanumeric cuids (no underscores, ~25 chars).
-const isValidPrivyId = (id: string) => /^[a-z0-9]{20,40}$/.test(id);
+// Privy app IDs are cuids with cm_ prefix (~25 chars total).
+const isValidPrivyId = (id: string) => /^cm_[a-z0-9]{20,40}$/.test(id);
 
 export const PRIVY_APP_ID = isValidPrivyId(raw) ? raw : '';
 export const privyConfigured = !!PRIVY_APP_ID;

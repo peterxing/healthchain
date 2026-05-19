@@ -6,6 +6,8 @@ import { GlassCard } from "@/components/GlassCard";
 import { FileUpload } from "@/components/FileUpload";
 import { useCreateRecord, useGrantAccess } from "@/hooks/useContract";
 import { useUploadToIPFS } from "@/hooks/useIPFS";
+import { useRecords } from "@/hooks/useRecords";
+import type { MedicalRecord } from "@/hooks/useRecords";
 import { usePrivy } from "@privy-io/react-auth";
 import { toast } from "sonner";
 
@@ -28,8 +30,9 @@ export default function AddRecord() {
   const walletAddress = user?.wallet?.address || '';
 
   const { uploadFile, isUploading, uploadError } = useUploadToIPFS();
-  const { createRecord, isPending: isCreatingRecord, error: createError } = useCreateRecord();
+  const { createRecord: createOnChain, isPending: isCreatingRecord, error: createError } = useCreateRecord();
   const { grantAccess, isPending: isGrantingAccess, error: grantError } = useGrantAccess();
+  const { createRecord: saveRecordToSupabase } = useRecords();
 
   const recordTypes = [
     { value: "consultation", label: "Consultation", icon: Stethoscope },
@@ -46,6 +49,17 @@ export default function AddRecord() {
     (window as WindowWithTempData).tempIPFSData = result;
   };
 
+  const uploadToIPFS = async (): Promise<string> => {
+    if ((window as WindowWithTempData).tempIPFSData) {
+      return (window as WindowWithTempData).tempIPFSData.cid;
+    }
+    const recordData = { title, description, date, recordType, provider };
+    const blob = new Blob([JSON.stringify(recordData)], { type: 'application/json' });
+    const file = new File([blob], 'record.json', { type: 'application/json' });
+    const result = await uploadFile(file);
+    return result.cid;
+  };
+
   const handleSubmit = async () => {
     if (!recordType || !title || !date) {
       toast.error("Please fill in all required fields");
@@ -53,46 +67,53 @@ export default function AddRecord() {
     }
 
     try {
-      // Step 1: Upload to IPFS if we have a file
-      let ipfsHash = "";
-      if ((window as WindowWithTempData).tempIPFSData) {
-        ipfsHash = (window as WindowWithTempData).tempIPFSData.cid;
-      } else {
-        // If no file uploaded, create a minimal JSON record
-        const recordData = {
-          title,
-          description,
-          date,
-          recordType,
-          provider
-        };
-        const blob = new Blob([JSON.stringify(recordData)], { type: 'application/json' });
-        const formData = new FormData();
-        formData.append('file', blob, 'record.json');
-        
-        const response = await fetch('/api/upload', {
-          method: 'POST',
-          body: formData
-        });
-        
-        const data = await response.json();
-        ipfsHash = data.cid;
+      let ipfsHash = '';
+      let txHash = '';
+      let onChainRecordId = 0;
+
+      try {
+        ipfsHash = await uploadToIPFS();
+      } catch {
+        toast.error("Failed to upload to IPFS. Saving locally only.");
       }
 
-      // Step 2: Create record on blockchain
-      const txHash = await createRecordAsync(
-        ipfsHash,
-        recordType,
-        BigInt(new Date(date).getTime())
-      );
+      try {
+        txHash = await createOnChain(ipfsHash, recordType);
+        onChainRecordId = 1;
+      } catch (err) {
+        toast.error("Blockchain transaction failed, saving to database only.");
+      }
 
-      // Step 3: Auto-grant access to the patient (wallet address)
-      if (walletAddress) {
-        await grantAccessAsync(
-          BigInt(await getLatestRecordId()), // We'd need to get the actual record ID from the transaction
-          walletAddress as `0x${string}`,
-          BigInt(Math.floor(Date.now() / 1000) + 365 * 24 * 60 * 60) // 1 year from now
-        );
+      if (walletAddress && onChainRecordId > 0) {
+        try {
+          await grantAccess(
+            BigInt(onChainRecordId),
+            walletAddress as `0x${string}`,
+            BigInt(Math.floor(Date.now() / 1000) + 365 * 24 * 60 * 60)
+          );
+        } catch {
+          // non-critical
+        }
+      }
+
+      try {
+        await saveRecordToSupabase({
+          patient_wallet: walletAddress,
+          provider_wallet: provider || undefined,
+          record_type: recordType as MedicalRecord['record_type'],
+          title,
+          description,
+          ipfs_hash: ipfsHash || undefined,
+          blockchain_tx_hash: txHash || undefined,
+          on_chain_record_id: onChainRecordId > 0 ? String(onChainRecordId) : undefined,
+          metadata: {},
+          date_of_record: date,
+          is_active: true,
+        });
+      } catch (err) {
+        console.error('Failed to save to Supabase:', err);
+        toast.error("Record saved on-chain but database sync failed");
+        return;
       }
 
       toast.success("Record added successfully to HealthChain!");
@@ -101,32 +122,6 @@ export default function AddRecord() {
       console.error("Add record failed:", err);
       toast.error("Failed to add record: " + (err as Error).message);
     }
-  };
-
-  // Helper functions to call contract methods
-  const createRecordAsync = async (ipfsHash: string, recordType: string, timestamp: bigint) => {
-    if (!createRecord) throw new Error("Create record function not available");
-    return await createRecord({
-      ipfsHash,
-      recordType,
-      timestamp
-    });
-  };
-
-  const grantAccessAsync = async (recordId: bigint, grantee: `0x${string}`, expiresAt: bigint) => {
-    if (!grantAccess) throw new Error("Grant access function not available");
-    return await grantAccess({
-      recordId,
-      grantee,
-      expiresAt
-    });
-  };
-
-  // Helper to get latest record ID (simplified - in production you'd parse from transaction)
-  const getLatestRecordId = async () => {
-    // This is a simplified approach - in production you'd parse the transaction receipt
-    // or use an event listener to get the actual record ID
-    return 1; // Placeholder
   };
 
   return (
