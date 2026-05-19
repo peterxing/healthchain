@@ -212,8 +212,6 @@ export default function AddRecord() {
                 <FileUpload 
                   onUploadComplete={handleUploadComplete} 
                   accept=".pdf,.jpg,.png,.dcm,.txt"
-                  isUploading={isUploading}
-                  error={uploadError}
                 />
               </div>
               <div>

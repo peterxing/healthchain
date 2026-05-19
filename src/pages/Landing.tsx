@@ -3,42 +3,20 @@ import { useEffect } from "react";
 import { motion } from "framer-motion";
 import {
   Shield,
-  Zap,
+  Sparkles,
   Lock,
   Activity,
+  ArrowUpRight,
   ArrowRight,
-  CheckCircle2,
-  Mail,
   FileText,
   Database,
   CreditCard,
   Users,
+  Zap,
 } from "lucide-react";
-import { GlassCard } from "@/components/GlassCard";
 import { privyConfigured } from "@/lib/privy";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
-
-const features = [
-  { icon: Shield, title: "Blockchain Secured", desc: "Every record anchored on Base L2 with cryptographic proof." },
-  { icon: Lock, title: "End-to-End Encrypted", desc: "Files stored on IPFS, encrypted with your keys only." },
-  { icon: Zap, title: "Instant Access Control", desc: "Grant or revoke provider access in a single tap." },
-  { icon: Activity, title: "Live Health Insights", desc: "Vitals, labs and trends unified in one timeline." },
-];
-
-const stats = [
-  { v: "99.8%", l: "Uptime" },
-  { v: "<500ms", l: "Latency" },
-  { v: "0", l: "Breaches" },
-  { v: "10k+", l: "Records" },
-];
-
-const images = {
-  hero: "https://img.freepik.com/free-vector/medical-records-concept-illustration_114360-4262.jpg?w=800",
-  blockchain: "https://img.freepik.com/free-vector/blockchain-technology-concept-illustration_114360-11997.jpg?w=600",
-  encryption: "https://img.freepik.com/free-vector/security-concept-illustration_114360-13287.jpg?w=600",
-  records: "https://img.freepik.com/free-photo/medical-banner-with-doctor-holding-tablet_23-2149641611.jpg?w=600",
-};
 
 export default function Landing() {
   const navigate = useNavigate();
@@ -51,8 +29,7 @@ export default function Landing() {
   const onLoginClick = () => {
     if (!privyConfigured) {
       toast.message("Privy not configured", {
-        description:
-          "Add VITE_PRIVY_APP_ID to your environment to enable email login. Continuing as guest.",
+        description: "Add VITE_PRIVY_APP_ID to enable email login. Continuing as guest.",
       });
       navigate("/dashboard");
       return;
@@ -60,213 +37,300 @@ export default function Landing() {
     handleLogin();
   };
 
+  const fadeUp = {
+    initial: { opacity: 0, y: 24 },
+    animate: { opacity: 1, y: 0 },
+  };
+
   return (
-    <div className="min-h-screen bg-background max-w-[70%] mx-auto md:max-w-full">
-       {/* Nav */}
-       <nav className="fixed top-0 left-0 right-0 z-50 px-4 pt-3 md:px-5 md:pt-4" style={{ maxWidth: 'inherit', margin: '0 auto', left: 0, right: 0 }}>
-         <div className="mx-auto max-w-5xl glass rounded-full px-4 py-2 md:px-5 md:py-2.5 flex items-center justify-between shadow-sm">
-           <div className="flex items-center gap-2">
-             <div className="h-8 w-8 rounded-xl bg-primary flex items-center justify-center">
-               <Activity className="h-4 w-4 text-primary-foreground" strokeWidth={2.8} />
-             </div>
-             <span className="font-bold text-base md:text-[17px] tracking-tight">HealthChain</span>
-           </div>
-           <button
-             onClick={handleLogin}
-             className="text-sm font-semibold bg-foreground text-background rounded-full px-4 py-2 min-h-[44px] md:py-1.5 hover:opacity-90 transition"
-           >
-             Sign in
-           </button>
-         </div>
-       </nav>
+    <div className="min-h-screen bg-background text-foreground">
+      {/* Nav */}
+      <nav className="sticky top-0 z-50 bg-background/80 backdrop-blur-xl border-b border-border/60">
+        <div className="mx-auto max-w-6xl px-6 py-3.5 flex items-center justify-between">
+          <Link to="/" className="flex items-center gap-2.5">
+            <div className="h-7 w-7 rounded-lg bg-foreground flex items-center justify-center">
+              <Activity className="h-3.5 w-3.5 text-background" strokeWidth={2.5} />
+            </div>
+            <span className="font-medium tracking-tight text-[15px]">HealthChain</span>
+          </Link>
+          <div className="flex items-center gap-1 text-sm text-muted-foreground">
+            <a href="#features" className="hidden md:inline-block px-3 py-1.5 hover:text-foreground transition">Features</a>
+            <a href="#how" className="hidden md:inline-block px-3 py-1.5 hover:text-foreground transition">How it works</a>
+            <button
+              onClick={onLoginClick}
+              className="ml-2 bg-foreground text-background rounded-full px-4 py-1.5 text-[13px] font-medium hover:opacity-90 transition"
+            >
+              Sign in
+            </button>
+          </div>
+        </div>
+      </nav>
 
-       {/* Hero */}
-       <section className="pt-32 pb-12 px-4 md:pt-36 md:pb-16 md:px-5">
-         <div className="mx-auto max-w-5xl text-center">
-           <motion.div
-             initial={{ opacity: 0, y: 20 }}
-             animate={{ opacity: 1, y: 0 }}
-             transition={{ duration: 0.6 }}
-             className="inline-flex items-center gap-2 glass rounded-full px-3 py-1 text-xs font-medium text-muted-foreground mb-4 md:mb-6"
-           >
-             <span className="relative flex h-2 w-2">
-               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75"></span>
-               <span className="relative inline-flex rounded-full h-2 w-2 bg-success"></span>
-             </span>
-             Now live on Base Sepolia
-           </motion.div>
-           <motion.h1
-             initial={{ opacity: 0, y: 20 }}
-             animate={{ opacity: 1, y: 0 }}
-             transition={{ duration: 0.6, delay: 0.1 }}
-             className="text-3xl md:text-5xl lg:text-6xl font-bold tracking-tight"
-           >
-             Own your <span className="text-primary">medical records</span>
-           </motion.h1>
-           <motion.p
-             initial={{ opacity: 0, y: 20 }}
-             animate={{ opacity: 1, y: 0 }}
-             transition={{ duration: 0.6, delay: 0.2 }}
-             className="mt-4 md:mt-6 text-base md:text-lg text-muted-foreground max-w-2xl mx-auto"
-           >
-             Decentralized, patient-owned health records on Base L2. 
-             Encrypted on IPFS, anchored on blockchain. You control who sees your data.
-           </motion.p>
-           <motion.div
-             initial={{ opacity: 0, y: 20 }}
-             animate={{ opacity: 1, y: 0 }}
-             transition={{ duration: 0.6, delay: 0.3 }}
-             className="mt-6 md:mt-8 flex flex-col sm:flex-row items-center justify-center gap-3"
-           >
-             <button
-               onClick={onLoginClick}
-               className="w-full sm:w-auto bg-primary text-primary-foreground rounded-full px-6 py-3 md:py-3.5 font-semibold text-sm md:text-base min-h-[52px] md:min-h-[48px] hover:opacity-90 transition flex items-center justify-center gap-2"
-             >
-               Get Started
-               <ArrowRight className="h-4 w-4" />
-             </button>
-             <Link
-               to="/dashboard"
-               className="w-full sm:w-auto glass rounded-full px-6 py-3 md:py-3.5 font-semibold text-sm md:text-base min-h-[52px] md:min-h-[48px] flex items-center justify-center"
-             >
-               View Demo
-             </Link>
-           </motion.div>
-           
-           {/* Hero Image */}
-           <motion.div
-             initial={{ opacity: 0, y: 40 }}
-             animate={{ opacity: 1, y: 0 }}
-             transition={{ duration: 0.8, delay: 0.4 }}
-             className="mt-10 md:mt-14 relative"
-           >
-             <div className="relative rounded-2xl md:rounded-3xl overflow-hidden shadow-2xl border border-border/50">
-               <img 
-                 src={images.records} 
-                 alt="HealthChain Medical Records Dashboard"
-                 className="w-full h-auto object-cover"
-               />
-               <div className="absolute inset-0 bg-gradient-to-t from-background/60 to-transparent" />
-             </div>
-           </motion.div>
-         </div>
-       </section>
+      {/* Hero */}
+      <section className="relative px-6 pt-20 pb-16 md:pt-28 md:pb-24 overflow-hidden">
+        <div className="absolute inset-0 dot-grid opacity-60 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_70%)]" />
+        <div className="relative mx-auto max-w-4xl text-center">
+          <motion.div
+            {...fadeUp}
+            transition={{ duration: 0.5 }}
+            className="inline-flex items-center gap-2 bg-surface border border-border rounded-full px-3 py-1 text-xs text-muted-foreground mb-6"
+          >
+            <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+            Live on Base Sepolia
+          </motion.div>
+          <motion.h1
+            {...fadeUp}
+            transition={{ duration: 0.6, delay: 0.05 }}
+            className="text-[clamp(2.5rem,6vw,4.5rem)] leading-[1.05] tracking-tight"
+          >
+            Your medical records,
+            <br />
+            <em className="text-primary not-italic">finally yours.</em>
+          </motion.h1>
+          <motion.p
+            {...fadeUp}
+            transition={{ duration: 0.6, delay: 0.15 }}
+            className="mt-6 text-lg text-muted-foreground max-w-xl mx-auto font-sans"
+          >
+            A patient-owned health vault, encrypted on IPFS and anchored on Base.
+            You decide who reads, when, and for how long.
+          </motion.p>
+          <motion.div
+            {...fadeUp}
+            transition={{ duration: 0.6, delay: 0.25 }}
+            className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3"
+          >
+            <button
+              onClick={onLoginClick}
+              className="group bg-foreground text-background rounded-full pl-5 pr-2 py-2 font-medium text-sm flex items-center gap-3 hover:opacity-90 transition"
+            >
+              Get started
+              <span className="h-7 w-7 rounded-full bg-background/15 flex items-center justify-center group-hover:translate-x-0.5 transition-transform">
+                <ArrowRight className="h-3.5 w-3.5" />
+              </span>
+            </button>
+            <Link
+              to="/dashboard"
+              className="text-sm font-medium px-5 py-2.5 rounded-full border border-border hover:bg-surface-muted transition"
+            >
+              View demo
+            </Link>
+          </motion.div>
+        </div>
+      </section>
 
-       {/* Stats */}
-       <section className="py-8 md:py-12 px-4 md:px-5 bg-muted/30">
-         <div className="mx-auto max-w-5xl grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
-           {stats.map((stat, i) => (
-             <motion.div
-               key={stat.l}
-               initial={{ opacity: 0, y: 20 }}
-               whileInView={{ opacity: 1, y: 0 }}
-               transition={{ duration: 0.4, delay: i * 0.1 }}
-               viewport={{ once: true }}
-               className="text-center"
-             >
-               <p className="text-2xl md:text-3xl font-bold text-primary">{stat.v}</p>
-               <p className="text-xs md:text-sm text-muted-foreground mt-1">{stat.l}</p>
-             </motion.div>
-           ))}
-         </div>
-       </section>
+      {/* Bento Features */}
+      <section id="features" className="px-6 pb-20">
+        <div className="mx-auto max-w-6xl">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="flex items-end justify-between mb-10"
+          >
+            <div>
+              <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground mb-3">Capabilities</p>
+              <h2 className="text-4xl md:text-5xl tracking-tight max-w-xl">Built for sovereign healthcare.</h2>
+            </div>
+          </motion.div>
 
-       {/* Features with Images */}
-       <section className="py-12 md:py-20 px-4 md:px-5">
-         <div className="mx-auto max-w-5xl">
-           <motion.div
-             initial={{ opacity: 0, y: 20 }}
-             whileInView={{ opacity: 1, y: 0 }}
-             viewport={{ once: true }}
-             className="text-center mb-10 md:mb-14"
-           >
-             <h2 className="text-2xl md:text-3xl font-bold">How it works</h2>
-             <p className="text-muted-foreground mt-2 md:mt-3">Your health data, your rules</p>
-           </motion.div>
-           
-           <div className="grid md:grid-cols-2 gap-6 md:gap-8">
-             {[
-               { 
-                 title: "Upload & Encrypt", 
-                 desc: "Upload medical records that are encrypted locally before being stored on IPFS. Only you hold the keys.",
-                 icon: Lock,
-                 img: images.encryption
-               },
-               { 
-                 title: "Anchor on Blockchain", 
-                 desc: "Your record metadata is anchored on Base L2, creating an immutable audit trail of all access grants.",
-                 icon: Database,
-                 img: images.blockchain
-               },
-               { 
-                 title: "Control Access", 
-                 desc: "Grant temporary or permanent access to healthcare providers. Revoke anytime with one tap.",
-                 icon: Users,
-                 img: images.records
-               },
-               { 
-                 title: "Pay with USDC", 
-                 desc: "Accept payment in USDC for access to your records. Get paid instantly, no intermediaries.",
-                 icon: CreditCard,
-                 img: images.records
-               },
-             ].map((item, i) => (
-               <motion.div
-                 key={item.title}
-                 initial={{ opacity: 0, y: 30 }}
-                 whileInView={{ opacity: 1, y: 0 }}
-                 transition={{ duration: 0.5, delay: i * 0.1 }}
-                 viewport={{ once: true }}
-               >
-                 <GlassCard className="p-4 md:p-6 h-full">
-                   <div className="rounded-xl overflow-hidden mb-4">
-                     <img 
-                       src={item.img} 
-                       alt={item.title}
-                       className="w-full h-40 object-cover"
-                     />
-                   </div>
-                   <div className="flex items-center gap-3 mb-3">
-                     <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center">
-                       <item.icon className="h-5 w-5 text-primary" />
-                     </div>
-                     <h3 className="font-bold text-lg">{item.title}</h3>
-                   </div>
-                   <p className="text-muted-foreground text-sm">{item.desc}</p>
-                 </GlassCard>
-               </motion.div>
-             ))}
-           </div>
-         </div>
-       </section>
+          {/* Bento Grid */}
+          <div className="grid grid-cols-12 gap-4 md:gap-5 auto-rows-[160px] md:auto-rows-[180px]">
+            <BentoTile
+              colSpan="col-span-12 md:col-span-7"
+              rowSpan="row-span-2"
+              delay={0}
+              accent
+            >
+              <div className="flex flex-col h-full justify-between">
+                <Shield className="h-8 w-8 text-background" strokeWidth={1.5} />
+                <div>
+                  <h3 className="text-3xl md:text-4xl text-background tracking-tight font-serif leading-[1.1]">
+                    Cryptographic proof for every record.
+                  </h3>
+                  <p className="text-background/80 mt-3 text-sm max-w-md font-sans">
+                    Anchored on Base L2. Verifiable. Immutable. Yours.
+                  </p>
+                </div>
+              </div>
+            </BentoTile>
 
-       {/* CTA */}
-       <section className="py-12 md:py-16 px-4 md:px-5">
-         <GlassCard className="mx-auto max-w-3xl p-8 md:p-12 text-center bg-gradient-to-br from-primary/10 to-primary/5">
-           <h2 className="text-2xl md:text-3xl font-bold">Take control of your health data</h2>
-           <p className="text-muted-foreground mt-3 md:mt-4">
-             Join thousands of patients who own their medical records.
-           </p>
-           <button
-             onClick={onLoginClick}
-             className="mt-6 md:mt-8 bg-primary text-primary-foreground rounded-full px-8 py-3 md:py-4 font-semibold text-sm md:text-base min-h-[52px] hover:opacity-90 transition flex items-center justify-center gap-2 mx-auto"
-           >
-             Start Now
-             <ArrowRight className="h-4 w-4" />
-           </button>
-         </GlassCard>
-       </section>
+            <BentoTile colSpan="col-span-12 md:col-span-5" rowSpan="row-span-1" delay={0.05}>
+              <div className="flex items-start gap-3">
+                <Lock className="h-5 w-5 text-foreground/70 mt-0.5" strokeWidth={1.5} />
+                <div>
+                  <h4 className="font-medium text-base">End-to-end encrypted</h4>
+                  <p className="text-sm text-muted-foreground mt-1">Files stored on IPFS, encrypted with keys only you hold.</p>
+                </div>
+              </div>
+            </BentoTile>
 
-       {/* Footer */}
-       <footer className="py-8 px-4 md:px-5 border-t">
-         <div className="mx-auto max-w-5xl flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
-           <div className="flex items-center gap-2">
-             <Activity className="h-4 w-4 text-primary" />
-             <span className="font-semibold">HealthChain</span>
-           </div>
-           <p>© 2024 HealthChain. Built on Base L2.</p>
-         </div>
-       </footer>
+            <BentoTile colSpan="col-span-6 md:col-span-5" rowSpan="row-span-1" delay={0.1}>
+              <div className="flex items-start gap-3">
+                <Zap className="h-5 w-5 text-foreground/70 mt-0.5" strokeWidth={1.5} />
+                <div>
+                  <h4 className="font-medium text-base">One-tap access</h4>
+                  <p className="text-sm text-muted-foreground mt-1">Grant or revoke in a single signed transaction.</p>
+                </div>
+              </div>
+            </BentoTile>
+
+            <BentoTile colSpan="col-span-6 md:col-span-4" rowSpan="row-span-2" delay={0.15} filled>
+              <div className="flex flex-col h-full justify-between">
+                <Activity className="h-6 w-6 text-primary" strokeWidth={1.5} />
+                <div>
+                  <div className="text-4xl font-serif tracking-tight">99.8%</div>
+                  <p className="text-xs text-muted-foreground mt-1">Uptime since launch</p>
+                </div>
+              </div>
+            </BentoTile>
+
+            <BentoTile colSpan="col-span-12 md:col-span-8" rowSpan="row-span-1" delay={0.2}>
+              <div className="flex items-center gap-4 h-full">
+                <div className="h-10 w-10 rounded-full bg-surface-muted flex items-center justify-center shrink-0">
+                  <Sparkles className="h-4 w-4 text-primary" strokeWidth={1.8} />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <h4 className="font-medium">Unified health timeline</h4>
+                  <p className="text-sm text-muted-foreground mt-0.5">Vitals, labs, prescriptions, imaging — one chronological view.</p>
+                </div>
+                <ArrowUpRight className="h-4 w-4 text-muted-foreground shrink-0" />
+              </div>
+            </BentoTile>
+
+            <BentoTile colSpan="col-span-6 md:col-span-4" rowSpan="row-span-1" delay={0.25}>
+              <div className="flex items-start gap-3">
+                <CreditCard className="h-5 w-5 text-foreground/70 mt-0.5" strokeWidth={1.5} />
+                <div>
+                  <h4 className="font-medium text-base">USDC payments</h4>
+                  <p className="text-sm text-muted-foreground mt-1">Charge for record access. Instant settlement.</p>
+                </div>
+              </div>
+            </BentoTile>
+
+            <BentoTile colSpan="col-span-6 md:col-span-4" rowSpan="row-span-1" delay={0.3}>
+              <div className="flex items-start gap-3">
+                <Users className="h-5 w-5 text-foreground/70 mt-0.5" strokeWidth={1.5} />
+                <div>
+                  <h4 className="font-medium text-base">Verified providers</h4>
+                  <p className="text-sm text-muted-foreground mt-1">On-chain credentials. No phishing.</p>
+                </div>
+              </div>
+            </BentoTile>
+
+            <BentoTile colSpan="col-span-12 md:col-span-4" rowSpan="row-span-1" delay={0.35} filled>
+              <div className="flex flex-col h-full justify-between">
+                <Database className="h-5 w-5 text-primary" strokeWidth={1.5} />
+                <div>
+                  <div className="text-2xl font-serif tracking-tight">10k+ records</div>
+                  <p className="text-xs text-muted-foreground mt-0.5">Securely anchored.</p>
+                </div>
+              </div>
+            </BentoTile>
+          </div>
+        </div>
+      </section>
+
+      {/* How it works */}
+      <section id="how" className="px-6 pb-24 border-t border-border/60 pt-20">
+        <div className="mx-auto max-w-6xl">
+          <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground mb-3">Workflow</p>
+          <h2 className="text-4xl md:text-5xl tracking-tight max-w-xl mb-12">Three steps. Zero intermediaries.</h2>
+          <div className="grid md:grid-cols-3 gap-px bg-border rounded-2xl overflow-hidden border border-border">
+            {[
+              { n: "01", t: "Upload & encrypt", d: "Records are encrypted locally before they touch IPFS. Your keys, your data." },
+              { n: "02", t: "Anchor on Base", d: "Metadata is anchored on Base L2, creating an immutable audit trail." },
+              { n: "03", t: "Share on your terms", d: "Grant time-bound access to any provider. Revoke any time." },
+            ].map((step, i) => (
+              <motion.div
+                key={step.n}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: i * 0.1 }}
+                className="bg-card p-8"
+              >
+                <div className="text-xs font-mono text-muted-foreground mb-6">{step.n}</div>
+                <h3 className="text-2xl font-serif tracking-tight mb-3">{step.t}</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">{step.d}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="px-6 pb-24">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="mx-auto max-w-4xl bg-foreground text-background rounded-3xl px-8 py-16 md:py-20 text-center"
+        >
+          <h2 className="text-4xl md:text-5xl tracking-tight font-serif max-w-2xl mx-auto leading-[1.1]">
+            Take ownership of your <em className="text-primary not-italic">health data.</em>
+          </h2>
+          <p className="text-background/70 mt-4 max-w-md mx-auto font-sans">
+            Free. Open. No middlemen between you and your records.
+          </p>
+          <button
+            onClick={onLoginClick}
+            className="mt-8 group bg-background text-foreground rounded-full pl-5 pr-2 py-2 font-medium text-sm inline-flex items-center gap-3 hover:opacity-90 transition"
+          >
+            Get started
+            <span className="h-7 w-7 rounded-full bg-foreground/10 flex items-center justify-center group-hover:translate-x-0.5 transition-transform">
+              <ArrowRight className="h-3.5 w-3.5" />
+            </span>
+          </button>
+        </motion.div>
+      </section>
+
+      {/* Footer */}
+      <footer className="px-6 py-8 border-t border-border/60">
+        <div className="mx-auto max-w-6xl flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
+          <div className="flex items-center gap-2">
+            <Activity className="h-3.5 w-3.5" />
+            <span>HealthChain · Built on Base L2</span>
+          </div>
+          <p>© 2026 HealthChain</p>
+        </div>
+      </footer>
     </div>
+  );
+}
+
+function BentoTile({
+  children,
+  colSpan,
+  rowSpan,
+  delay = 0,
+  accent,
+  filled,
+}: {
+  children: React.ReactNode;
+  colSpan: string;
+  rowSpan: string;
+  delay?: number;
+  accent?: boolean;
+  filled?: boolean;
+}) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-50px" }}
+      transition={{ duration: 0.5, delay, ease: [0.25, 0.46, 0.45, 0.94] }}
+      whileHover={{ y: -3 }}
+      className={`${colSpan} ${rowSpan} rounded-2xl p-5 md:p-6 border transition-shadow hover:shadow-card ${
+        accent
+          ? "bg-foreground border-foreground text-background"
+          : filled
+            ? "bg-surface border-border"
+            : "bg-card border-border"
+      }`}
+    >
+      {children}
+    </motion.div>
   );
 }
