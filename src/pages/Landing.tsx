@@ -164,15 +164,27 @@ export default function Landing() {
               delay={0}
               accent
             >
-              <div className="flex flex-col h-full justify-between">
-                <Shield className="h-8 w-8 text-background" strokeWidth={1.5} />
-                <div>
-                  <h3 className="text-3xl md:text-4xl text-background tracking-tight font-serif leading-[1.1]">
-                    Cryptographic proof for every record.
-                  </h3>
-                  <p className="text-background/80 mt-3 text-sm max-w-md font-sans">
-                    Anchored on Base L2. Verifiable. Immutable. Yours.
-                  </p>
+              <div className="grid grid-cols-1 sm:grid-cols-5 gap-5 h-full">
+                <div className="sm:col-span-3 flex flex-col h-full justify-between">
+                  <Shield className="h-8 w-8 text-background" strokeWidth={1.5} />
+                  <div>
+                    <h3 className="text-3xl md:text-4xl text-background tracking-tight font-serif leading-[1.1]">
+                      Cryptographic proof for every record.
+                    </h3>
+                    <p className="text-background/80 mt-3 text-sm max-w-md font-sans">
+                      Anchored on Base L2. Verifiable. Immutable. Yours.
+                    </p>
+                  </div>
+                </div>
+                <div className="sm:col-span-2 hidden sm:flex items-center justify-center rounded-xl overflow-hidden bg-background/5">
+                  <img
+                    src={vaultImage}
+                    alt="Patient holding an encrypted medical record"
+                    width={1024}
+                    height={1024}
+                    loading="lazy"
+                    className="w-full h-full object-cover"
+                  />
                 </div>
               </div>
             </BentoTile>
