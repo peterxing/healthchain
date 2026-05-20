@@ -22,6 +22,7 @@ export interface MedicalRecord {
 
 export function useRecords() {
   const { user } = usePrivy();
+  const queryClient = useQueryClient();
   const walletAddress = user?.wallet?.address || '';
 
   const {
