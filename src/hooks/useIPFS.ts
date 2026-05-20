@@ -7,7 +7,8 @@ export function useUploadToIPFS() {
   const [uploadResult, setUploadResult] = useState<{
     cid: string;
     url: string;
-    key: string;
+    key?: string;
+    encryptedKey?: string;
   } | null>(null);
 
   const uploadFile = async (file: File) => {
