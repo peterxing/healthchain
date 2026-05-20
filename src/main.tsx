@@ -51,7 +51,7 @@ const rootContent = PRIVY_APP_ID ? (
       appearance: {
         theme: "light",
         accentColor: "#2B5BFF",
-        logo: "/logo.png",
+        logo: "https://res.cloudinary.com/dv0tt80vn/image/upload/v1777378722/healthchain_logo_zbduxy_39c11e.png",
       },
       embeddedWallets: {
         ethereum: { createOnLogin: "users-without-wallets" },

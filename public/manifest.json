@@ -4,7 +4,7 @@
   "description": "Decentralized healthcare records on Base L2",
   "icons": [
     {
-      "src": "/logo.png",
+      "src": "https://res.cloudinary.com/dv0tt80vn/image/upload/v1777378722/healthchain_logo_zbduxy_39c11e.png",
       "sizes": "484x498",
       "type": "image/png",
       "purpose": "any maskable"
