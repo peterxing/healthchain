@@ -58,7 +58,12 @@ export default function Landing() {
           </Link>
           <div className="flex items-center gap-1 text-sm text-muted-foreground">
             <a href="#features" className="hidden md:inline-block px-3 py-1.5 hover:text-foreground transition">Features</a>
+            <a href="#security" className="hidden md:inline-block px-3 py-1.5 hover:text-foreground transition">Security</a>
             <a href="#how" className="hidden md:inline-block px-3 py-1.5 hover:text-foreground transition">How it works</a>
+            <a href="#privacy" className="hidden md:inline-block px-3 py-1.5 hover:text-foreground transition">Privacy</a>
+            <a href="#pricing" className="hidden md:inline-block px-3 py-1.5 hover:text-foreground transition">Pricing</a>
+            <a href="#about" className="hidden md:inline-block px-3 py-1.5 hover:text-foreground transition">About</a>
+            <a href="#contact" className="hidden md:inline-block px-3 py-1.5 hover:text-foreground transition">Contact</a>
             <button
               onClick={onLoginClick}
               className="ml-2 bg-foreground text-background rounded-full px-4 py-1.5 text-[13px] font-medium hover:opacity-90 transition"
@@ -303,6 +308,108 @@ export default function Landing() {
         </div>
       </section>
 
+      {/* Security */}
+      <section id="security" className="px-6 pb-24 border-t border-border/60 pt-20">
+        <div className="mx-auto max-w-6xl">
+          <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground mb-3">Security</p>
+          <h2 className="text-4xl md:text-5xl tracking-tight max-w-xl mb-12">Your data, encrypted end-to-end.</h2>
+          <div className="grid md:grid-cols-2 gap-6">
+            <div className="bg-card border border-border rounded-2xl p-8">
+              <Lock className="h-8 w-8 mb-4" />
+              <h3 className="text-xl font-serif mb-2">End-to-end encryption</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">Records are encrypted on your device before they ever reach IPFS. Only you hold the decryption keys.</p>
+            </div>
+            <div className="bg-card border border-border rounded-2xl p-8">
+              <Shield className="h-8 w-8 mb-4" />
+              <h3 className="text-xl font-serif mb-2">Blockchain anchored</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">Every record hash is anchored on Base L2, creating an immutable, verifiable audit trail no one can tamper with.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Privacy */}
+      <section id="privacy" className="px-6 pb-24 border-t border-border/60 pt-20">
+        <div className="mx-auto max-w-6xl">
+          <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground mb-3">Privacy</p>
+          <h2 className="text-4xl md:text-5xl tracking-tight max-w-xl mb-12">You control who sees what.</h2>
+          <div className="grid md:grid-cols-3 gap-px bg-border rounded-2xl overflow-hidden border border-border">
+            <div className="bg-card p-8">
+              <h3 className="text-2xl font-serif tracking-tight mb-3">Granular access</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">Grant per-record access to specific providers. Set expiration dates. Revoke anytime.</p>
+            </div>
+            <div className="bg-card p-8">
+              <h3 className="text-2xl font-serif tracking-tight mb-3">No data mining</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">We never sell or mine your data. No ads, no third-party tracking, no middlemen.</p>
+            </div>
+            <div className="bg-card p-8">
+              <h3 className="text-2xl font-serif tracking-tight mb-3">HIPAA-conscious</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">Designed with HIPAA compliance principles. Full audit log of every access granted or revoked.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Pricing */}
+      <section id="pricing" className="px-6 pb-24 border-t border-border/60 pt-20">
+        <div className="mx-auto max-w-6xl">
+          <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground mb-3">Pricing</p>
+          <h2 className="text-4xl md:text-5xl tracking-tight max-w-xl mb-12">Free for patients. Fair for providers.</h2>
+          <div className="grid md:grid-cols-2 gap-6">
+            <div className="bg-foreground text-background rounded-2xl p-8">
+              <h3 className="text-xl font-serif mb-2">Patients</h3>
+              <p className="text-5xl font-serif mb-4">Free</p>
+              <ul className="space-y-2 text-sm text-background/80">
+                <li className="flex items-center gap-2">Unlimited record storage</li>
+                <li className="flex items-center gap-2">End-to-end encryption</li>
+                <li className="flex items-center gap-2">Control access grants</li>
+                <li className="flex items-center gap-2">Real-time vitals tracking</li>
+              </ul>
+            </div>
+            <div className="bg-card border border-border rounded-2xl p-8">
+              <h3 className="text-xl font-serif mb-2">Providers</h3>
+              <p className="text-5xl font-serif mb-4">Pay-per-access</p>
+              <p className="text-sm text-muted-foreground leading-relaxed">Pay only for the records you access, in USDC. No subscriptions. No hidden fees. Transparent pricing on-chain.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* About */}
+      <section id="about" className="px-6 pb-24 border-t border-border/60 pt-20">
+        <div className="mx-auto max-w-6xl">
+          <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground mb-3">About</p>
+          <h2 className="text-4xl md:text-5xl tracking-tight max-w-2xl mb-6">Building the future of patient-owned health data.</h2>
+          <p className="text-base text-muted-foreground max-w-3xl leading-relaxed mb-8">
+            HealthChain is an open-source platform that gives patients full ownership of their medical records. 
+            By combining IPFS storage, blockchain anchoring, and smart contract access control, 
+            we eliminate the intermediaries that fragment healthcare data today.
+          </p>
+          <div className="flex gap-4 text-sm">
+            <a href="https://github.com/Mosss-OS/healthchain" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition">
+              GitHub →
+            </a>
+            <a href="https://vercel.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition">
+              Deployed on Vercel →
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact */}
+      <section id="contact" className="px-6 pb-24 border-t border-border/60 pt-20">
+        <div className="mx-auto max-w-6xl">
+          <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground mb-3">Contact</p>
+          <h2 className="text-4xl md:text-5xl tracking-tight max-w-xl mb-6">Get in touch.</h2>
+          <p className="text-base text-muted-foreground max-w-md leading-relaxed mb-6">
+            Questions, feedback, or interested in integrating? We'd love to hear from you.
+          </p>
+          <a href="mailto:support@healthchain.app" className="inline-flex items-center gap-2 text-sm font-medium text-foreground hover:underline">
+            support@healthchain.app →
+          </a>
+        </div>
+      </section>
+
       {/* CTA */}
       <section className="px-6 pb-24">
         <motion.div
@@ -330,13 +437,43 @@ export default function Landing() {
       </section>
 
       {/* Footer */}
-      <footer className="px-6 py-8 border-t border-border/60">
-        <div className="mx-auto max-w-6xl flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
-          <div className="flex items-center gap-2">
-            <Activity className="h-3.5 w-3.5" />
-            <span>HealthChain · Built on Base L2</span>
+      <footer className="px-6 py-12 border-t border-border/60">
+        <div className="mx-auto max-w-6xl grid md:grid-cols-4 gap-8 text-sm">
+          <div>
+            <div className="flex items-center gap-2 mb-4">
+              <Activity className="h-4 w-4" />
+              <span className="font-medium">HealthChain</span>
+            </div>
+            <p className="text-xs text-muted-foreground leading-relaxed">Patient-owned medical records on Base L2 blockchain.</p>
           </div>
-          <p>© 2026 HealthChain</p>
+          <div>
+            <h4 className="font-medium mb-3 text-xs uppercase tracking-wider text-muted-foreground">Product</h4>
+            <ul className="space-y-2 text-muted-foreground">
+              <li><a href="#features" className="hover:text-foreground transition">Features</a></li>
+              <li><a href="#security" className="hover:text-foreground transition">Security</a></li>
+              <li><a href="#privacy" className="hover:text-foreground transition">Privacy</a></li>
+              <li><a href="#pricing" className="hover:text-foreground transition">Pricing</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 className="font-medium mb-3 text-xs uppercase tracking-wider text-muted-foreground">Company</h4>
+            <ul className="space-y-2 text-muted-foreground">
+              <li><a href="#about" className="hover:text-foreground transition">About</a></li>
+              <li><a href="https://github.com/Mosss-OS/healthchain" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition">GitHub</a></li>
+              <li><a href="#contact" className="hover:text-foreground transition">Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 className="font-medium mb-3 text-xs uppercase tracking-wider text-muted-foreground">Legal</h4>
+            <ul className="space-y-2 text-muted-foreground">
+              <li><a href="#privacy" className="hover:text-foreground transition">Privacy Policy</a></li>
+              <li><a href="#security" className="hover:text-foreground transition">Terms of Service</a></li>
+            </ul>
+          </div>
+        </div>
+        <div className="mx-auto max-w-6xl mt-8 pt-6 border-t border-border/60 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
+          <p>© 2026 HealthChain. Built on Base L2.</p>
+          <p>Not medical advice. Always consult your healthcare provider.</p>
         </div>
       </footer>
     </div>

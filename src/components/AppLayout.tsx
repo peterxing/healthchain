@@ -5,8 +5,9 @@ import { TabBar } from "./TabBar";
 export function AppLayout() {
   const location = useLocation();
   return (
-    <div className="min-h-screen bg-background pb-32">
-      <div className="mx-auto max-w-5xl">
+    <div className="min-h-screen bg-background">
+      <TabBar />
+      <div className="mx-auto max-w-5xl pt-20">
         <AnimatePresence mode="wait">
           <motion.div
             key={location.pathname}
@@ -19,7 +20,6 @@ export function AppLayout() {
           </motion.div>
         </AnimatePresence>
       </div>
-      <TabBar />
     </div>
   );
 }
