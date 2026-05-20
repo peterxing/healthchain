@@ -18,10 +18,11 @@ export function useAuth() {
         try {
           let token = '';
           try {
-            if (privyUser.getAccessToken) {
-              token = await privyUser.getAccessToken();
-            } else if ((privyUser as unknown as Record<string, unknown>)['token']) {
-              token = (privyUser as unknown as Record<string, unknown>)['token'] as string;
+            const pu = privyUser as unknown as { getAccessToken?: () => Promise<string>; token?: string };
+            if (typeof pu.getAccessToken === 'function') {
+              token = await pu.getAccessToken();
+            } else if (pu.token) {
+              token = pu.token;
             }
           } catch (e) {
             console.warn('Could not get token:', e);
