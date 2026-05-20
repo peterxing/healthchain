@@ -119,6 +119,24 @@ export default function Landing() {
               View demo
             </Link>
           </motion.div>
+
+          {/* Hero illustration */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.35, ease: [0.25, 0.46, 0.45, 0.94] }}
+            className="relative mt-16 mx-auto max-w-4xl"
+          >
+            <div className="rounded-3xl overflow-hidden border border-border bg-surface shadow-float">
+              <img
+                src={heroImage}
+                alt="HealthChain — your medical records, encrypted and anchored on Base"
+                width={1600}
+                height={1200}
+                className="w-full h-auto block"
+              />
+            </div>
+          </motion.div>
         </div>
       </section>
 
