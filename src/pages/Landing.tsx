@@ -17,6 +17,9 @@ import {
 import { privyConfigured } from "@/lib/privy";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
+import heroImage from "@/assets/landing-hero.jpg";
+import vaultImage from "@/assets/landing-vault.jpg";
+import timelineImage from "@/assets/landing-timeline.jpg";
 
 export default function Landing() {
   const navigate = useNavigate();
