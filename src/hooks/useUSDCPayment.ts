@@ -10,12 +10,13 @@ export function useUSDCPayment() {
     address: USDC_CONTRACT.address,
     abi: USDC_CONTRACT.abi,
     functionName: 'balanceOf',
-    args: [], // Will be set when needed
+    args: ['0x0000000000000000000000000000000000000000'],
+    query: { enabled: false },
   });
 
   const approveUSDC = async (spender: `0x${string}`, amount: string) => {
     try {
-      const tx = await writeContractAsync({
+      const tx = await (writeContractAsync as unknown as (c: unknown) => Promise<`0x${string}`>)({
         address: USDC_CONTRACT.address,
         abi: USDC_CONTRACT.abi,
         functionName: 'approve',
@@ -30,7 +31,7 @@ export function useUSDCPayment() {
 
   const transferUSDC = async (to: `0x${string}`, amount: string) => {
     try {
-      const tx = await transfer({
+      const tx = await (transfer as unknown as (c: unknown) => Promise<`0x${string}`>)({
         address: USDC_CONTRACT.address,
         abi: USDC_CONTRACT.abi,
         functionName: 'transfer',
