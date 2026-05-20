@@ -6,17 +6,36 @@ import "./index.css";
 import { PRIVY_APP_ID } from "./lib/privy";
 import { wagmiConfig } from "./lib/wagmi";
 
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js')
-      .then((registration) => {
-        console.log('SW registered:', registration);
-      })
-      .catch((error) => {
-        console.log('SW registration failed:', error);
-      });
-  });
-}
+const clearStaleServiceWorkers = async () => {
+  if (!("serviceWorker" in navigator)) return;
+
+  try {
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    const registrations = await navigator.serviceWorker.getRegistrations();
+
+    await Promise.all(registrations.map((registration) => registration.unregister()));
+
+    if ("caches" in window) {
+      const cacheNames = await caches.keys();
+      await Promise.all(
+        cacheNames
+          .filter((cacheName) => cacheName.startsWith("healthchain"))
+          .map((cacheName) => caches.delete(cacheName)),
+      );
+    }
+
+    if (hadController && !sessionStorage.getItem("healthchain-sw-cleared")) {
+      sessionStorage.setItem("healthchain-sw-cleared", "true");
+      window.location.reload();
+    }
+  } catch (error) {
+    console.warn("Unable to clear stale service worker cache", error);
+  }
+};
+
+window.addEventListener("load", () => {
+  void clearStaleServiceWorkers();
+});
 
 const appContent = (
   <WagmiProvider config={wagmiConfig}>
