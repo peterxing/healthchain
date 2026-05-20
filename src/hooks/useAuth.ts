@@ -39,7 +39,7 @@ export function useAuth() {
                 body: JSON.stringify({
                   email: privyUser.email,
                   walletAddress: privyUser.wallet?.address,
-                  fullName: privyUser.email?.split('@')[0],
+                  fullName: (privyUser.email as unknown as { address?: string })?.address?.split('@')[0] ?? String(privyUser.email ?? '').split('@')[0],
                 }),
               });
               const { data, error } = await response.json();
