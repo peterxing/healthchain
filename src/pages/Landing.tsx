@@ -17,6 +17,9 @@ import {
 import { privyConfigured } from "@/lib/privy";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
+import heroImage from "@/assets/landing-hero.jpg";
+import vaultImage from "@/assets/landing-vault.jpg";
+import timelineImage from "@/assets/landing-timeline.jpg";
 
 export default function Landing() {
   const navigate = useNavigate();
@@ -116,6 +119,24 @@ export default function Landing() {
               View demo
             </Link>
           </motion.div>
+
+          {/* Hero illustration */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.35, ease: [0.25, 0.46, 0.45, 0.94] }}
+            className="relative mt-16 mx-auto max-w-4xl"
+          >
+            <div className="rounded-3xl overflow-hidden border border-border bg-surface shadow-float">
+              <img
+                src={heroImage}
+                alt="HealthChain — your medical records, encrypted and anchored on Base"
+                width={1600}
+                height={1200}
+                className="w-full h-auto block"
+              />
+            </div>
+          </motion.div>
         </div>
       </section>
 
@@ -143,15 +164,27 @@ export default function Landing() {
               delay={0}
               accent
             >
-              <div className="flex flex-col h-full justify-between">
-                <Shield className="h-8 w-8 text-background" strokeWidth={1.5} />
-                <div>
-                  <h3 className="text-3xl md:text-4xl text-background tracking-tight font-serif leading-[1.1]">
-                    Cryptographic proof for every record.
-                  </h3>
-                  <p className="text-background/80 mt-3 text-sm max-w-md font-sans">
-                    Anchored on Base L2. Verifiable. Immutable. Yours.
-                  </p>
+              <div className="grid grid-cols-1 sm:grid-cols-5 gap-5 h-full">
+                <div className="sm:col-span-3 flex flex-col h-full justify-between">
+                  <Shield className="h-8 w-8 text-background" strokeWidth={1.5} />
+                  <div>
+                    <h3 className="text-3xl md:text-4xl text-background tracking-tight font-serif leading-[1.1]">
+                      Cryptographic proof for every record.
+                    </h3>
+                    <p className="text-background/80 mt-3 text-sm max-w-md font-sans">
+                      Anchored on Base L2. Verifiable. Immutable. Yours.
+                    </p>
+                  </div>
+                </div>
+                <div className="sm:col-span-2 hidden sm:flex items-center justify-center rounded-xl overflow-hidden bg-background/5">
+                  <img
+                    src={vaultImage}
+                    alt="Patient holding an encrypted medical record"
+                    width={1024}
+                    height={1024}
+                    loading="lazy"
+                    className="w-full h-full object-cover"
+                  />
                 </div>
               </div>
             </BentoTile>
@@ -188,12 +221,22 @@ export default function Landing() {
 
             <BentoTile colSpan="col-span-12 md:col-span-8" rowSpan="row-span-1" delay={0.2}>
               <div className="flex items-center gap-4 h-full">
-                <div className="h-10 w-10 rounded-full bg-surface-muted flex items-center justify-center shrink-0">
-                  <Sparkles className="h-4 w-4 text-primary" strokeWidth={1.8} />
-                </div>
                 <div className="flex-1 min-w-0">
-                  <h4 className="font-medium">Unified health timeline</h4>
-                  <p className="text-sm text-muted-foreground mt-0.5">Vitals, labs, prescriptions, imaging — one chronological view.</p>
+                  <div className="flex items-center gap-2 mb-1">
+                    <Sparkles className="h-4 w-4 text-primary" strokeWidth={1.8} />
+                    <h4 className="font-medium">Unified health timeline</h4>
+                  </div>
+                  <p className="text-sm text-muted-foreground">Vitals, labs, prescriptions, imaging — one chronological view.</p>
+                </div>
+                <div className="hidden sm:block h-full w-44 md:w-56 shrink-0 rounded-lg overflow-hidden bg-surface-muted">
+                  <img
+                    src={timelineImage}
+                    alt="Timeline of medical events: pills, heart, labs, appointments"
+                    width={1280}
+                    height={800}
+                    loading="lazy"
+                    className="w-full h-full object-cover"
+                  />
                 </div>
                 <ArrowUpRight className="h-4 w-4 text-muted-foreground shrink-0" />
               </div>
