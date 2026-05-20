@@ -9,7 +9,7 @@ function useContractWrite() {
 
   const execute = async (functionName: string, args: unknown[]) => {
     try {
-      const tx = await writeContractAsync({
+      const tx = await (writeContractAsync as unknown as (config: unknown) => Promise<`0x${string}`>)({
         address: HEALTHCHAIN_CONTRACT.address,
         abi: HEALTHCHAIN_CONTRACT.abi,
         functionName,
