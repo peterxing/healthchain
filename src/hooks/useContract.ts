@@ -14,7 +14,7 @@ function useContractWrite() {
         abi: HEALTHCHAIN_CONTRACT.abi,
         functionName,
         args,
-      });
+      } as Parameters<typeof writeContractAsync>[0]);
       setHash(tx);
       return tx;
     } catch (err) {
