@@ -221,12 +221,22 @@ export default function Landing() {
 
             <BentoTile colSpan="col-span-12 md:col-span-8" rowSpan="row-span-1" delay={0.2}>
               <div className="flex items-center gap-4 h-full">
-                <div className="h-10 w-10 rounded-full bg-surface-muted flex items-center justify-center shrink-0">
-                  <Sparkles className="h-4 w-4 text-primary" strokeWidth={1.8} />
-                </div>
                 <div className="flex-1 min-w-0">
-                  <h4 className="font-medium">Unified health timeline</h4>
-                  <p className="text-sm text-muted-foreground mt-0.5">Vitals, labs, prescriptions, imaging — one chronological view.</p>
+                  <div className="flex items-center gap-2 mb-1">
+                    <Sparkles className="h-4 w-4 text-primary" strokeWidth={1.8} />
+                    <h4 className="font-medium">Unified health timeline</h4>
+                  </div>
+                  <p className="text-sm text-muted-foreground">Vitals, labs, prescriptions, imaging — one chronological view.</p>
+                </div>
+                <div className="hidden sm:block h-full w-44 md:w-56 shrink-0 rounded-lg overflow-hidden bg-surface-muted">
+                  <img
+                    src={timelineImage}
+                    alt="Timeline of medical events: pills, heart, labs, appointments"
+                    width={1280}
+                    height={800}
+                    loading="lazy"
+                    className="w-full h-full object-cover"
+                  />
                 </div>
                 <ArrowUpRight className="h-4 w-4 text-muted-foreground shrink-0" />
               </div>
