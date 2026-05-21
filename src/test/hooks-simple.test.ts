@@ -2,6 +2,7 @@ import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { useRecords } from '../hooks/useRecords';
 import { useAppointments } from '../hooks/useAppointments';
 import { useVitals } from '../hooks/useVitals';
+import { requiresUSDCApproval } from '../hooks/useUSDCPayment';
 
 // Mock Supabase
 vi.mock('@/lib/supabase', () => ({
@@ -47,12 +48,14 @@ describe('useVitals Hook', () => {
   });
 });
 
-describe('Basic Math Tests', () => {
-  it('should add numbers correctly', () => {
-    expect(1 + 1).toBe(2);
+describe('USDC payment helpers', () => {
+  it('requires approval when allowance is missing or too small', () => {
+    expect(requiresUSDCApproval(undefined, 1n)).toBe(true);
+    expect(requiresUSDCApproval(999n, 1000n)).toBe(true);
   });
 
-  it('should handle string operations', () => {
-    expect('hello' + ' world').toBe('hello world');
+  it('skips approval when allowance already covers the amount', () => {
+    expect(requiresUSDCApproval(1000n, 1000n)).toBe(false);
+    expect(requiresUSDCApproval(1001n, 1000n)).toBe(false);
   });
 });

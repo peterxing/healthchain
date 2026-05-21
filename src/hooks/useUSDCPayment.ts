@@ -1,17 +1,27 @@
-import { useWriteContract, useWaitForTransactionReceipt, useReadContract } from 'wagmi';
+import { useState } from 'react';
+import { useAccount, usePublicClient, useWriteContract, useWaitForTransactionReceipt, useReadContract } from 'wagmi';
 import { USDC_CONTRACT } from '@/lib/contracts';
 import { parseUnits } from 'viem';
 
-export function useUSDCPayment() {
+export function requiresUSDCApproval(allowance: bigint | undefined, amount: bigint) {
+  return (allowance ?? 0n) < amount;
+}
+
+export function useUSDCPayment(ownerAddress?: `0x${string}`) {
+  const { address: connectedAddress } = useAccount();
+  const publicClient = usePublicClient();
+  const paymentOwner = ownerAddress ?? connectedAddress;
+  const [txHash, setTxHash] = useState<`0x${string}` | undefined>();
+
   const { writeContractAsync, isPending: isApprovePending, error: approveError } = useWriteContract();
   const { writeContractAsync: transfer, isPending: isTransferPending, error: transferError } = useWriteContract();
-  const { data: txHash, isSuccess, isLoading: isConfirming } = useWaitForTransactionReceipt();
+  const { isSuccess, isLoading: isConfirming } = useWaitForTransactionReceipt({ hash: txHash });
   const { data: balance, refetch: refetchBalance } = useReadContract({
     address: USDC_CONTRACT.address,
     abi: USDC_CONTRACT.abi,
     functionName: 'balanceOf',
-    args: ['0x0000000000000000000000000000000000000000'],
-    query: { enabled: false },
+    args: paymentOwner ? [paymentOwner] : undefined,
+    query: { enabled: Boolean(paymentOwner) },
   });
 
   const approveUSDC = async (spender: `0x${string}`, amount: string) => {
@@ -37,6 +47,7 @@ export function useUSDCPayment() {
         functionName: 'transfer',
         args: [to, parseUnits(amount, 6)],
       });
+      setTxHash(tx);
       return tx;
     } catch (err) {
       console.error('USDC transfer failed:', err);
@@ -46,9 +57,26 @@ export function useUSDCPayment() {
 
   const payWithUSDC = async (to: `0x${string}`, amount: string) => {
     try {
-      // First approve
-      await approveUSDC(to, amount);
-      // Then transfer
+      if (!paymentOwner) {
+        throw new Error('Connect a wallet before paying with USDC.');
+      }
+      if (!publicClient) {
+        throw new Error('No wallet public client is available to verify USDC allowance.');
+      }
+
+      const amountUnits = parseUnits(amount, 6);
+      const allowance = (await publicClient.readContract({
+        address: USDC_CONTRACT.address,
+        abi: USDC_CONTRACT.abi,
+        functionName: 'allowance',
+        args: [paymentOwner, to],
+      })) as bigint;
+
+      if (requiresUSDCApproval(allowance, amountUnits)) {
+        const approveHash = await approveUSDC(to, amount);
+        await publicClient.waitForTransactionReceipt({ hash: approveHash });
+      }
+
       const tx = await transferUSDC(to, amount);
       return tx;
     } catch (err) {
@@ -71,12 +99,13 @@ export function useUSDCPayment() {
   };
 }
 
-export function useUSDCBalance(address: `0x${string}`) {
+export function useUSDCBalance(address?: `0x${string}`) {
   const { data, isError, error, refetch } = useReadContract({
     address: USDC_CONTRACT.address,
     abi: USDC_CONTRACT.abi,
     functionName: 'balanceOf',
-    args: [address],
+    args: address ? [address] : undefined,
+    query: { enabled: Boolean(address) },
   });
 
   return {
